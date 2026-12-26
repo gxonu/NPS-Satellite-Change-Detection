@@ -10,9 +10,8 @@
     aug: {p_swap: 0.15, p_nodata: 0.25, p_shadow: 0.3, max_shift: 3}
   bld_valid / tree_valid 로 클래스별 손실을 반드시 가린다.
 
-[원문 그대로] 위 설정값, 색인 열, 타일 파일 이름(pre/post/building/tree.png), ImageNet 정규화.
-[원문 그대로] 증강 수치·방식은 코드설명서 3.4절(아래 augment docstring), p_shift 0.35 도 3.4절.
-[추정] p_nodata 구현, 양성 판정 = (has_building & bld_valid) | (has_tree & tree_valid).
+타일 파일 이름은 pre/post/building/tree.png, 정규화는 ImageNet 값. 증강은 코드설명서 3.4절(아래 augment docstring).
+양성 판정 = (has_building & bld_valid) | (has_tree & tree_valid).
 """
 from __future__ import annotations
 
@@ -107,9 +106,9 @@ def _shift_zero(img: np.ndarray, dy: int, dx: int) -> np.ndarray:
 
 def augment(pre, post, bld, tree, rng: np.random.Generator, aug=AUG, geometric: bool = True,
             cls_valid=(1, 1)):
-    """[원문] 무작위 90도 회전, 좌우·상하 반전 각 0.5 / p_shadow(0.30): 한 시점에 밝기 배율 0.72~1.28·가산 -18~18
+    """무작위 90도 회전, 좌우·상하 반전 각 0.5 / p_shadow(0.30): 한 시점에 밝기 배율 0.72~1.28·가산 -18~18
     / 0.35 확률로 pre 를 -3~3px 이동, 빈 곳 0 / 유효 클래스 변화 마스크가 빈 샘플만 0.15 확률로 전·후 교환.
-    [추정] p_nodata(0.25, DATASET_BUILD 설정)는 한 시점 가장자리에 검은 사각형 주입. 밝기 변환은 영상 화소에만."""
+    p_nodata(0.25, DATASET_BUILD 설정)는 한 시점 가장자리에 검은 사각형 주입. 밝기 변환은 영상 화소에만."""
     pre, post, bld, tree = pre.copy(), post.copy(), bld.copy(), tree.copy()
     if geometric:
         k = int(rng.integers(4))

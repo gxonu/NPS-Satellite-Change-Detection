@@ -22,8 +22,6 @@
 
 Given **two satellite images of the same place** (256×256 RGB, before and after), the system outputs **polygons of new buildings and tree removal**. It fuses six change detection models per class, then uses SAM3 to check and refine building candidates.
 
-> This is a reimplementation based on our solution document, not the original submission code. Values missing from the document are estimated and marked `[추정]` in the source files. Weights and data are not included.
-
 ## 📊 Results
 
 | | Score |

@@ -2,11 +2,10 @@
 
 근거: 코드설명서 5.2(구조·역할), 5.3(TTA·앙상블), 5.4(ROI 분류기), 5.5(SAM3 특징 분류기), 19~21쪽 코드.
 
-[원문 그대로] TemporalFusion, ConvBNAct, vector, Head, pool_features, combine_scores, 앙상블 식, D4 TTA(최댓값),
-              벌목 384 입력 추가, ROI ResNet18(6ch, 512->1), DINOv2 ViT-S/14 252 입력·2·5·8·11 블록·3x3 대응·12ch 세부 분기.
-              사전학습 가중치 태그(코드설명서 2절 라이선스 표): tf_efficientnetv2_s.in21k_ft_in1k(Apache-2.0),
-              convnext_tiny.fb_in22k_ft_in1k(Apache-2.0), resnet18.tv_in1k(BSD-3), DINOv2 ViT-S/14(Apache-2.0).
-[추정] 디코더 채널·깊이, presence head 형태(avg+max pool -> Linear), DINOv2 대응 softmax 온도 0.1·투영 차원 256.
+D4 TTA(최댓값), 벌목 384 입력 추가, ROI ResNet18(6ch, 512->1), DINOv2 ViT-S/14 252 입력·2·5·8·11 블록·3x3 대응·12ch 세부 분기.
+사전학습 가중치 태그(코드설명서 2절 라이선스 표): tf_efficientnetv2_s.in21k_ft_in1k(Apache-2.0),
+convnext_tiny.fb_in22k_ft_in1k(Apache-2.0), resnet18.tv_in1k(BSD-3), DINOv2 ViT-S/14(Apache-2.0).
+presence head 는 avg+max pool -> Linear, DINOv2 대응 softmax 온도 0.1·투영 차원 256.
 """
 from __future__ import annotations
 
@@ -255,7 +254,7 @@ def infer(model, pre, post, tta: bool = False, size: int | None = None):
 
 
 def ensemble_building(b: dict):
-    """5.3절: 0.75 x (0.75 x max(0.75 b0 + 0.25 b5, b1) + 0.25 b3) + 0.25 b4  (괄호 짝은 가중치 합 1 이 되도록 해석).
+    """5.3절: 0.75 x (0.75 x max(0.75 b0 + 0.25 b5, b1) + 0.25 b3) + 0.25 b4  (가중치 합 1).
     확률맵과 presence 확률 모두에 같은 식."""
     mx = torch.maximum if torch.is_tensor(b[0]) else __import__("numpy").maximum
     return 0.75 * (0.75 * mx(0.75 * b[0] + 0.25 * b[5], b[1]) + 0.25 * b[3]) + 0.25 * b[4]

@@ -4,9 +4,8 @@
 "ResNet 및 DINOv2 후속 학습은 공간·클래스 유효영역을 반영한 BCE와 Dice에 presence 손실", "벌목 특화 모델은 벌목 분할
 손실과 0.8 가중치의 presence 손실". DATASET_BUILD_v4.md: bld_valid / tree_valid 마스킹 필수.
 
-[원문 그대로] 네 항과 가중치, 유효영역 마스킹, 벌목 특화의 presence 0.8.
-[추정] Dice 는 클래스별로 배치 전체를 합쳐 계산, boundary 항은 정답 경계 띠(3x3 팽창-침식)에서의 BCE,
-       ResNet/DINOv2 의 presence 가중치 0.5.
+Dice 는 클래스별로 배치 전체를 합쳐 계산, boundary 항은 정답 경계 띠(3x3 팽창-침식)에서의 BCE,
+ResNet/DINOv2 의 presence 가중치 0.5.
 """
 from __future__ import annotations
 

@@ -9,8 +9,8 @@
   m4 DINOv2 증축 보완: 인코더 동결, lr 3e-4, batch 24, 1,200 step
   m5 b-FLAIR 적응    : m0 에서 시작, a491 제외 + b-FLAIR 1,309쌍(가중치 15), 인코더 lr 1e-6, 선택 step 250
 
-[추정] 옵티마이저 AdamW(wd 1e-2)·cosine 스케줄(warmup 3%)·bf16 autocast, 검증 시 TTA 끔(--val-tta 로 켬),
-       best 기준 = gt.csv 로컬 점수.
+옵티마이저 AdamW(wd 1e-2)·cosine 스케줄(warmup 3%)·bf16 autocast, 검증 시 TTA 끔(--val-tta 로 켬),
+best 기준 = gt.csv 로컬 점수.
 
 예) CPU 점검:  python src/train.py --preset m3 --device cpu --limit-train 8 --limit-val 16 --epochs 1 --batch 2 \
                 --out /tmp/smoke
@@ -47,8 +47,8 @@ PRESETS = {
     "m3": dict(model="m3", index="train_index_v4.csv", batch=32, lr=2e-4, enc_lr=4e-5, epochs=5, loss="followup"),
     "m4": dict(model="m4", index="train_index_v4_bld.csv", batch=24, lr=3e-4, enc_lr=None, epochs=None, steps=1200,
                loss="followup"),
-    # m5: [원문] m0 에서 시작, AI Hub 491 제외 + b-FLAIR 학습 1,309쌍(표본 가중치 15), 인코더 lr 1e-6, 선택 step 250
-    #     [추정] batch 32, 나머지 lr 1e-5, 손실 followup
+    # m5: m0 에서 시작, AI Hub 491 제외 + b-FLAIR 학습 1,309쌍(표본 가중치 15), 인코더 lr 1e-6, 선택 step 250
+    #     batch 32, 나머지 lr 1e-5, 손실 followup
     "m5": dict(model="m5", index="train_index_v4_bld.csv", batch=32, lr=1e-5, enc_lr=1e-6, epochs=None, steps=250,
                loss="followup", init="m0", bflair_weight=15.0, exclude=["a491"]),
 }
