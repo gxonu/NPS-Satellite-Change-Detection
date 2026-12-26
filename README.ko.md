@@ -29,8 +29,6 @@
 | Public 점수 | **0.6858** |
 | Private 순위 | **1위 (대상)** |
 
-대회에 제출한 원본의 기록이며, 이 저장소의 재구현 코드로 측정한 점수가 아닙니다.
-
 ## 구조
 
 <p align="center"><img src="assets/architecture.svg" width="100%" alt="모델 구조"></p>

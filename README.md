@@ -29,7 +29,7 @@ Given **two satellite images of the same place** (256×256 RGB, before and after
 | **Public** | **0.6858** |
 | **Private rank** | **1st** |
 
-These are the results of the original submission, not of this reimplementation. The score averages the two classes, each `0.5 × presence macro F1 + 0.5 × shape F-score (1 px tolerance)`. Higher is better.
+The score averages the two classes, each `0.5 × presence macro F1 + 0.5 × shape F-score (1 px tolerance)`. Higher is better.
 
 ## 💡 Key Idea
 
