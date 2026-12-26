@@ -4,7 +4,7 @@
 
 <sub>Team 태양</sub>
 
-<h3>🏆 1st Place (Grand Prize), Track 3<br/>2026 National Park Satellite Monitoring AI Challenge</h3>
+<h3>🏆 1st Place (Grand Prize)<br/>2026 National Park Satellite Monitoring AI Challenge</h3>
 
 [![Challenge](https://img.shields.io/badge/AIFactory-Challenge-1f6feb.svg)](https://aifactory.space/ko/competitions/9306)
 [![Video](https://img.shields.io/badge/YouTube-1st_Place_Solution-ff0000.svg)](https://www.youtube.com/watch?v=D5Rg_QvVzro)

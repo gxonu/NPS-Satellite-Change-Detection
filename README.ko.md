@@ -4,7 +4,7 @@
 
 <sub>Team 태양</sub>
 
-<h3>🏆 주제 3 대상 (1위)<br/>2026 국립공원 위성 모니터링 AI 챌린지</h3>
+<h3>🏆 대상 (1위)<br/>2026 국립공원 위성 모니터링 AI 챌린지</h3>
 
 [![Challenge](https://img.shields.io/badge/AIFactory-Challenge-1f6feb.svg)](https://aifactory.space/ko/competitions/9306)
 [![Video](https://img.shields.io/badge/YouTube-1st_Place_Solution-ff0000.svg)](https://www.youtube.com/watch?v=D5Rg_QvVzro)
@@ -19,7 +19,7 @@
 </p>
 
 같은 지점을 다른 날짜에 찍은 위성 영상 두 장(256x256)에서 **증축**과 **벌목** 영역을 폴리곤으로 찾는 코드입니다.
-2026 국립공원 위성 모니터링 AI 챌린지 주제 3의 대상 수상작을 코드 설명서를 바탕으로 다시 구현했습니다.
+2026 국립공원 위성 모니터링 AI 챌린지 대상 수상작을 코드 설명서를 바탕으로 다시 구현했습니다.
 
 > 원본이 아니라 재구성본입니다. 설명서에 없는 값은 추정했고, 각 파일 첫머리에 `[원문 그대로]`와 `[추정]`으로 구분해 두었습니다.
 > 가중치와 데이터는 들어 있지 않습니다.
